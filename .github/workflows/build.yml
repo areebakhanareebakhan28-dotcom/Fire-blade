@@ -14,6 +14,9 @@ jobs:
           cd src/FireBlade-Plugin-v3
           sed -i 's#<n>FireBlade</n>#<name>FireBlade</name>#' pom.xml
           sed -i 's/ & / and /g' pom.xml
+          F=src/main/java/com/upplayzz/fireblade/managers/AbilityManager.java
+          sed -i 's/Vector right = forward.clone()/Vector rightRaw = forward.clone()/' $F
+          sed -i 's/if (right.lengthSquared() == 0) right = new Vector(1, 0, 0);/final Vector right = rightRaw.lengthSquared() == 0 ? new Vector(1, 0, 0) : rightRaw;/' $F
           mvn -B clean package
       - uses: actions/upload-artifact@v4
         with:
